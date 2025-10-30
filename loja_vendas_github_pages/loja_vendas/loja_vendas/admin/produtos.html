@@ -1,0 +1,78 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gestão de Produtos</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+<h2>📦 Gestão de Produtos</h2>
+<a href="painel.php" class="btn btn-secondary mb-3"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+<p class="text-success">$msg</p>
+
+<!-- Lista de produtos -->
+<table class="table table-striped">
+<thead><tr>
+<th>ID</th><th>Nome</th><th>Categoria</th><th>Preço</th><th>Imagem</th><th>Ações</th>
+</tr></thead>
+<tbody>
+
+<tr>
+<td>$p['id']</td>
+<td>$p['nome']</td>
+<td>$p['categoria']</td>
+<td>$p['preco']</td>
+<td><img src="../imagens/$p['imagem']" width="50"></td>
+<td>
+<a href="?editar=$p['id']" class="btn btn-sm btn-primary"><i class="fa-solid fa-pen"></i></a>
+<a href="?del=$p['id']" class="btn btn-sm btn-danger" onclick="return confirm('Deseja excluir?')"><i class="fa-solid fa-trash"></i></a>
+</td>
+</tr>
+
+</tbody>
+</table>
+
+<!-- Form de cadastro/edição -->
+
+<form method="POST" enctype="multipart/form-data" class="p-3 bg-white rounded shadow-sm mt-4">
+<input type="hidden" name="id" value="$produto['id']">
+<input type="hidden" name="imagem_atual" value="$produto['imagem']">
+<div class="mb-3">
+<label>Nome</label>
+<input type="text" name="nome" class="form-control" value="$produto['nome']" required>
+</div>
+<div class="mb-3">
+<label>Categoria</label>
+<input type="text" name="categoria" class="form-control" value="$produto['categoria']" required>
+</div>
+<div class="mb-3">
+<label>Preço</label>
+<input type="text" name="preco" class="form-control" value="$produto['preco']" required>
+</div>
+<div class="mb-3">
+<label>Descrição</label>
+<textarea name="descricao" class="form-control">$produto['descricao']</textarea>
+</div>
+<div class="mb-3">
+<label>Imagem</label>
+<input type="file" name="imagem" class="form-control">
+<img src="../imagens/$produto['imagem']" width="50">
+</div>
+<div class="mb-3">
+<label>Link Mercado Livre</label>
+<input type="text" name="link_ml" class="form-control" value="$produto['link_ml']">
+</div>
+<div class="mb-3">
+<label>Link Shopee</label>
+<input type="text" name="link_shopee" class="form-control" value="$produto['link_shopee']">
+</div>
+<button type="submit" name="salvar" class="btn btn-success">Salvar Produto</button>
+</form>
+
+</div>
+</body>
+</html>

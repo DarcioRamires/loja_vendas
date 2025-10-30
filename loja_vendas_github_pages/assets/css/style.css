@@ -1,0 +1,11 @@
+
+/* Generated stylesheet - minimal reset and layout helpers */
+body{font-family: Arial, Helvetica, sans-serif; margin:0; padding:0; background:#f8f9fa; color:#212529}
+.header, .footer{background:#343a40;color:#fff;padding:12px 16px}
+.container{max-width:1100px;margin:20px auto;padding:16px;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+.product-grid{display:flex;flex-wrap:wrap;gap:12px}
+.product{flex:1 1 220px;border:1px solid #e9ecef;padding:12px;border-radius:6px;background:#fff}
+button{cursor:pointer;padding:8px 12px;border-radius:6px;border:1px solid #6c757d;background:#6c757d;color:#fff}
+a{color:#0d6efd;text-decoration:none}
+input,select{padding:8px;border:1px solid #ced4da;border-radius:4px}
+`

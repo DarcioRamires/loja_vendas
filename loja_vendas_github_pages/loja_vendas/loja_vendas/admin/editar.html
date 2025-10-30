@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Produto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <a href="painel.php" class="btn btn-secondary mb-3"><i class="fa-solid fa-arrow-left"></i> Voltar ao Painel</a>
+    <h2 class="mb-4"><i class="fa-solid fa-pen"></i> Editar Produto</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="p-4 bg-white rounded shadow-sm">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label>Nome do Produto:</label>
+                <input type="text" name="nome" class="form-control" value="$produto['nome']" required>
+            </div>
+            <div class="col-md-3">
+                <label>Preço:</label>
+                <input type="text" name="preco" class="form-control" value="$produto['preco']" required>
+            </div>
+            <div class="col-md-3">
+                <label>Categoria:</label>
+                <select name="categoria" class="form-select" required>
+                    <option $produto['categoria']=='Eletrônicos'?'selected':''>Eletrônicos</option>
+                    <option $produto['categoria']=='Perfumes'?'selected':''>Perfumes</option>
+                    <option $produto['categoria']=='Trabalhos Acadêmicos'?'selected':''>Trabalhos Acadêmicos</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label>Descrição:</label>
+            <textarea name="descricao" class="form-control" rows="3" required>$produto['descricao']</textarea>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label>Link Mercado Livre:</label>
+                <input type="url" name="mercadolivre" class="form-control" value="$produto['mercadolivre']">
+            </div>
+            <div class="col-md-6">
+                <label>Link Shopee:</label>
+                <input type="url" name="shopee" class="form-control" value="$produto['shopee']">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label>Imagem Atual:</label><br>
+            <img src="../imagens/$produto['imagem']" width="120" class="rounded mb-2"><br>
+            <input type="file" name="imagem" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-save"></i> Atualizar Produto</button>
+        $msg
+    </form>
+</div>
+</body>
+</html>

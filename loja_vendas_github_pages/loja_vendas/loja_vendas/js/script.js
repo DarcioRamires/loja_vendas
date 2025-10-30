@@ -1,0 +1,1 @@
+console.log("Loja Vendas carregada");
